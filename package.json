@@ -1,0 +1,25 @@
+{
+  "name": "tama-animal",
+  "version": "1.0.0",
+  "description": "たまどうぶつひみつかいぎ - 動物たちのひみつの会話をのぞいてみよう！",
+  "main": "index.html",
+  "scripts": {
+    "dev": "echo 'Local development: Open index.html in browser'",
+    "build": "echo 'Build completed - ready for Netlify deployment'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "animal",
+    "chat",
+    "interactive",
+    "netlify",
+    "functions"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}

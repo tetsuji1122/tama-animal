@@ -1,0 +1,35 @@
+# =============================================================================
+# Netlify設定ファイル
+# =============================================================================
+
+[build]
+  # 静的ファイルの公開ディレクトリ
+  publish = "."
+  # Functionsディレクトリの指定
+  functions = "functions"
+
+[build.environment]
+  # Node.jsバージョンの指定
+  NODE_VERSION = "18"
+
+# リダイレクト設定
+[[redirects]]
+  # Functionsへのアクセス
+  from = "/.netlify/functions/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA用のリダイレクト（必要に応じて）
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# セキュリティヘッダー
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

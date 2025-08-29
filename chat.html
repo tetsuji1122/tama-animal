@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>たまどうぶつひみつかいぎ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- 動物ごとの個性豊かなフォント -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Kosugi+Maru&family=Sawarabi+Gothic&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="day-mode">
+    <div class="container">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-green-700 mb-6 text-center">
+            <span class="block">たまどうぶつひみつかいぎ</span>
+            <span class="text-2xl md:text-3xl text-blue-600 mt-2 block">動物たちのひみつの会話をのぞいてみよう！</span>
+        </h1>
+
+        <div id="initial-prompt" class="text-2xl font-bold text-gray-700 text-center mb-4">
+            <p>ひみつの会話をのぞきたい動物を2匹選んでね！</p>
+        </div>
+
+        <div id="conversation-history-container" class="w-full hidden">
+            <div id="conversation-history" class="overflow-y-auto h-64 bg-gray-50 p-4 rounded-lg shadow-inner mb-4 w-full text-base flex flex-col gap-2">
+            </div>
+        </div>
+        
+        <div id="chat-input-area" class="hidden">
+            <div class="flex flex-col gap-3 mb-3">
+                <!-- 音声入力状態表示 -->
+                <div id="voice-status" class="hidden text-center">
+                    <div class="voice-recording-indicator">
+                        <div class="voice-animation"></div>
+                        <span id="voice-status-text">🎤 話しかけてね！</span>
+                    </div>
+                </div>
+                
+                <!-- 入力エリア -->
+                <div class="flex gap-2">
+                    <input type="text" id="user-input" placeholder="動物たちにメッセージを送ろう！" 
+                        class="flex-1 px-4 py-2 border border-gray-300 rounded-full">
+                    <button id="voice-button" class="px-4 py-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors" title="音声で話す">
+                        🎤
+                    </button>
+                    <button id="send-button" class="px-6 py-2 bg-blue-500 text-white rounded-full hover:bg-blue-600">
+                        送信
+                    </button>
+                </div>
+                
+                <!-- ボタン行 -->
+                <div class="flex gap-2 justify-center">
+                    <button id="keeper-button" class="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600">
+                        🧑‍⚕️ 飼育員さん
+                    </button>
+                    <button id="clear-input-button" class="px-4 py-2 bg-gray-500 text-white rounded-full hover:bg-gray-600" title="入力をクリア">
+                        🗑️ クリア
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dialogue-area hidden" id="main-dialogue-display">
+            <div class="animal-container">
+                <div id="animal1-bubble" class="speech-bubble"><p></p></div>
+                <div class="clickable-animal" id="clickable-animal1">
+                    <div id="display-animal1-icon" class="emoji-icon"></div>
+                    <p id="display-animal1-name" class="text-xl font-semibold text-gray-700 mt-2"></p>
+                </div>
+            </div>
+            <div class="animal-container">
+                <div id="animal2-bubble" class="speech-bubble"><p></p></div>
+                <div class="clickable-animal" id="clickable-animal2">
+                    <div id="display-animal2-icon" class="emoji-icon"></div>
+                    <p id="display-animal2-name" class="text-xl font-semibold text-gray-700 mt-2"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="animal-profile-screen" class="hidden">
+            <h2 id="profile-name"></h2>
+            <div id="profile-icon" class="emoji-icon"></div>
+            <p id="profile-description" class="text-lg"></p>
+            <div id="profile-fact" class="fact-box"></div>
+            <button id="back-button" class="mode-button mt-4">戻る</button>
+        </div>
+
+        <div class="selection-area">
+            <button class="animal-draggable" draggable="true" data-animal-id="leo">
+                <span style="font-size: 25px;">🦁</span> モルト
+            </button>
+            <button class="animal-draggable" draggable="true" data-animal-id="rainbow">
+                <span style="font-size: 25px;">🦧</span> キーボー
+            </button>
+            <button class="animal-draggable" draggable="true" data-animal-id="koala">
+                <span style="font-size: 25px;">🐨</span> ココア
+            </button>
+            <button class="animal-draggable" draggable="true" data-animal-id="rhino">
+                <span style="font-size: 25px;">🦏</span> デコポン
+            </button>
+        </div>
+
+        <div class="drop-zone-container flex justify-center gap-10 mb-8">
+            <div id="drop-zone-0" class="drop-zone" data-slot-index="0">
+                <p>ここに動物をドラッグ！</p>
+            </div>
+            <div id="drop-zone-1" class="drop-zone" data-slot-index="1">
+                <p>ここに動物をドラッグ！</p>
+            </div>
+        </div>
+
+        <button id="reset-selection-button" class="mode-button mt-4">選択をリセット</button>
+    </div>
+
+    <!-- JavaScript files in dependency order -->
+    <script src="js/env-loader.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/conversation-manager.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/voice-input.js"></script>
+    <script src="js/ui-manager.js"></script>
+    <script src="js/conversation-system.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
